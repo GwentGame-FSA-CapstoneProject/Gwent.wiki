@@ -2,16 +2,16 @@ Have Played Card snap into correct position on the board depending on the combat
 
 example card:
 
-`export class Cow extends Card {`
-  `constructor(scene) {`
-    `super(scene);`
-    `this.name = "cow",`
-    `this.strength = 0,`
-    `this.type = "Unit",`
-    `this.row = 'Range',`
-    `this.image = 'cow'`
-  `}`
-`}`
+`export class Cow extends Card {
+  constructor(scene) {
+    super(scene);
+    this.name = "cow",
+    this.strength = 0,
+    this.type = "Unit",
+    this.row = 'Range',
+    this.image = 'cow'
+  }
+}`
 
 this.row represents the range of the card 
 
