@@ -3,7 +3,7 @@ this feature enables the players to play a full round of gwent and see who wins 
 in the code below the endOfRound function will compare the total attack of each player and decide who wins the round 
 
             this.endOfRound = (playerStr, OpponentStr) => {
-            //add tie game later
+            
             let playerWon = false;
             if(playerStr > OpponentStr){
                 playerWon = true;
