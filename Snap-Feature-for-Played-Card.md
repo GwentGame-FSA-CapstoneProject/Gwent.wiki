@@ -2,7 +2,7 @@ Have Played Card snap into correct position on the board depending on the combat
 
 example card:
 
-`export class Cow extends Card {
+export class Cow extends Card {
   constructor(scene) {
     super(scene);
     this.name = "cow",
@@ -11,13 +11,13 @@ example card:
     this.row = 'Range',
     this.image = 'cow'
   }
-}`
+}
 
 this.row represents the range of the card 
 
 the switch statement below determines the y value in which the card should snap to depends on card.row value
 
-` 
+
                     switch (card.row) {
                         case 'Close':
                             yValue = 670;
@@ -43,11 +43,11 @@ the switch statement below determines the y value in which the card should snap 
                     gameObject.setCrop(0, 0, 300, 370); //removes bottom text on card
                     scene.socket.emit('cardPlayed', gameObject.data.values.name, scene.socket.id);
                     scene.input.setDraggable(gameObject, false);
-                }`
+                }
 
 the drop zone seen above is pre-made in its own zone handler file as seen below:
 
-`export default class ZoneHandler {
+export default class ZoneHandler {
     constructor(scene) {
         this.renderZone = () => {
             let dropZone = scene.add.zone(765, 760, 615, 300).setRectangleDropZone(615, 300);
@@ -63,5 +63,4 @@ the drop zone seen above is pre-made in its own zone handler file as seen below:
             dropZone.setData("outline", dropZoneOutline);
         }
     }
-}`
-
+}
