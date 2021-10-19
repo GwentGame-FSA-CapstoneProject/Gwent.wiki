@@ -2,52 +2,58 @@ Have Played Card snap into correct position on the board depending on the combat
 
 example card:
 
-    `export class Cow extends Card {
-     constructor(scene) {
-     super(scene);
-     this.name = "cow",
-     this.strength = 0,
-     this.type = "Unit",
-     this.row = 'Range',
-     this.image = 'cow'
-     }
-     }`
-
-
+```
+export class Cow extends Card {
+  constructor(scene) {
+    super(scene);
+    this.name = "cow",
+    this.strength = 0,
+    this.type = "Unit",
+    this.row = 'Range',
+    this.image = 'cow'
+  }
+}
+```
 
 this.row represents the range of the card 
 
 the switch statement below determines the y value in which the card should snap to depends on card.row value
 
-
+```
+                    let yValue;
+                    let xOffset = 0;
                     switch (card.row) {
                         case 'Close':
-                            yValue = 670;
-                            gameHandler.playerClose.push(card);
-                            xOffset = gameHandler.playerClose.length;
-                            break;
+                            yValue = 560;
+                            scene.GameHandler.opponentClose.push(card);
+                            xOffset = scene.GameHandler.opponentClose.length;
+                        break;
                         case 'Range':
-                            yValue = 770;
-                            gameHandler.playerRange.push(card);
-                            xOffset = gameHandler.playerRange.length;
+                            yValue = 458;
+                            scene.GameHandler.opponentRange.push(card);
+                            xOffset = scene.GameHandler.opponentRange.length;
                             break;
                         case 'Siege':
-                            yValue = 875;
-                            gameHandler.playerSiege.push(card);
-                            xOffset = gameHandler.playerSiege.length;
-                            break;
+                            yValue = 355;
+                            scene.GameHandler.opponentSiege.push(card);
+                            xOffset = scene.GameHandler.opponentSiege.length;
+                        break;
                         default:
-                        console.log(`InteractiveHandler Switch Statement Problem`);
+                        console.log(`SocketHandler Switch Statement Problem`);
                     }
-                    gameHandler.playerField.push(card);
-                    gameObject.x = dropZone.x - 340 + xOffset * 70;
-                    gameObject.y = yValue;
-                    gameObject.setCrop(0, 0, 300, 370); //removes bottom text on card
-                    scene.socket.emit('cardPlayed', gameObject.data.values.name, scene.socket.id);
-                    scene.input.setDraggable(gameObject, false);
+
+                        scene.GameHandler.opponentField.push(card)
+                        scene.GameHandler.opponentHand.shift().destroy();
+                        scene.DeckHandler.dealCard(425 + 70 * xOffset, yValue, cardName, "opponentCard").setCrop(0, 0, 300, 370).inPlay=true
                 }
+            }
+        })
+    }
+}
+```
 
 the drop zone seen above is pre-made in its own zone handler file as seen below:
+where the a new zone is rendered with certain coordinates as well as an outline with its own style to be able to drop the cards inside of it
 
           export default class ZoneHandler {
           constructor(scene) {
