@@ -1,7 +1,7 @@
 this feature enables the game to end once a player wins 2 rounds out of 3, once the game is over a new scene is displayed with an appropriate message
 
 once the playerWon message is received twice and a player has won 2 rounds the sockets will emit the endGame message to the socket handler 
-
+```javascript
             socket.on('playerWon', function (socketId) {
             players[socketId].roundsWon++;
             console.log(players[socket.id].roundsWon);
@@ -9,7 +9,7 @@ once the playerWon message is received twice and a player has won 2 rounds the s
             io.emit('endGame', socketId)
             }
             });
-
+```
 once we receive the endgame message we will start a new scene depending whether the player won or lost
 
            scene.socket.on('endGame',(socketId)=>{
