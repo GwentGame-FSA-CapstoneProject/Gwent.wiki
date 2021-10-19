@@ -1,6 +1,6 @@
 Weather cards are different from Unit cards in that they turn static game effects on/off and do not remain on the board after being played.
 
-When a card is played the InteractiveHandler matches the name of the played card against an array to check if the card is a weather card or not. 
+When a card is played the InteractiveHandler matches the name of the played card against an array to check if the card is a weather card or not. It also emits a socket message so the server can notify the other player that a card has been played, and the opponents SocketHandler can also call the weatherPlayed method. 
 
 ```
 let gameHandler = scene.GameHandler;
