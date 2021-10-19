@@ -41,7 +41,7 @@ this.weatherPlayed = (cardName) => {
         }
 ```
 
-Finally the effects of the weather are taken into account during the calculation of the total strength in play in the GameHandler.
+Finally the effects of the weather are taken into account during the calculation of the total strength in play in the GameHandler. All the weather effect reduce the strength of units in a certain row to 1. (Aside from Clear Weather, which turns all other weather off.) This is accomplished by adding up the length of the arrays containing all the units in a given row instead of adding up the individual strength of those units. 
 
 ```
 this.totalStrength = (close, range, siege) => {
