@@ -21,6 +21,7 @@ once we receive the endgame message we will start a new scene depending whether 
             })
 
 for example if the player has won the following scene will start 
+this scene will load a victory image as well as some text to display that the user won 
 
       export default class GameWon extends Phaser.Scene
       {
