@@ -47,7 +47,7 @@ once the round is over the function will reset each players attack as well as cl
            }
           }
 
-once the round is over we also need to clear the board 
+once the round is over and the socket message is recieved we also need to clear the board by iterating over the phaser object and setting whatever has the inPlay property to be invisible
 
             scene.socket.on('endRound', () => {
             console.log("End of Round placeholder");
